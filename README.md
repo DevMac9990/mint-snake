@@ -1,0 +1,39 @@
+# 薄荷贪吃蛇
+
+独立的 Cocos2d-JS 网页项目，包含自己的引擎、页面、规则、测试和构建脚本。整个文件夹可单独复制运行。
+
+## 运行
+
+需要 Node.js 18+，无需安装 npm 依赖。在本项目目录执行：
+
+```bash
+npm start
+```
+
+浏览器打开 http://localhost:5174/ 。请通过 HTTP 访问。
+
+```bash
+npm test
+npm run build
+```
+
+构建结果在 `dist/`，可交给任意静态服务器。可通过 `PORT` 环境变量修改启动端口。
+
+## 操作与规则
+
+- 方向键或 WASD 转向；手机可用屏幕方向按钮，也可以在棋盘上滑动。
+- 空格、P 或 Esc 暂停或继续。
+- 吃一颗苹果得 10 分、长度增加 1 格。首颗在前方，之后随机生成。
+- 不能立即掉头。撞到边界或自己时结束。
+- 开局前或结束后可选择三档速度。
+- 右上角可开启音效。最佳纪录和音效偏好保存在浏览器本地。
+
+`src/logic.js` 是独立规则；`src/game.js` 实现 Cocos 场景、绘制、动画、输入和界面。全部视觉由本项目代码绘制，运行无需 CDN。引擎许可证保存在 `vendor/cocos2d/licenses/`。
+
+## 在线试玩与部署
+
+- 在线试玩：https://devmac9990.github.io/mint-snake/
+- 独立仓库：https://github.com/DevMac9990/mint-snake
+- 默认分支：`main`。推送后由 GitHub Actions 先运行规则测试，再构建并发布 `dist/`。
+- GitHub 仓库 Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**。
+- 无需服务器、运行密钥或 CDN；引擎与资源通过相对路径加载，支持 GitHub Pages 仓库子路径。
