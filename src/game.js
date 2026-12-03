@@ -3,14 +3,14 @@ const $=id=>document.getElementById(id),R=SnakeRules,C=24;
 const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f;}catch{return f;}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
 const color=(r,g,b,a=255)=>cc.color(r,g,b,a),p=(x,y)=>cc.p(x,y);
-let model=R.create(),previous=model.snake.map(v=>({...v})),scene,clock=0,speed='normal',best=Number(load('mint-snake-best',0))||0,sound=load('mint-snake-sound',false),audio;
+let model=R.create(),previous=model.snake.map(v=>({...v})),scene,clock=0,speed='normal',best=Number(load('mint-snake-best',0))||0,sound=load('mint-snake-sound',true),audio;
 const intervals={slow:.21,normal:.155,fast:.105};
 function tone(freq=520){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(freq*1.4,t+.1);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(audio.destination);o.start();o.stop(t+.2);}catch{}}
 function sync(){
  $('mobile-speed').textContent=({slow:'慢慢来',normal:'刚刚好',fast:'挑战一下'})[speed];$('mobile-speed').disabled=['running','paused'].includes(model.status);$('score').textContent=model.score;$('secondary').textContent=model.snake.length;$('best').textContent=best;
  $('pause').disabled=!['running','paused'].includes(model.status);$('pause').textContent=model.status==='paused'?'▷':'Ⅱ';$('pause').setAttribute('aria-label',model.status==='paused'?'继续游戏':'暂停游戏');$('restart').disabled=false;
  document.querySelectorAll('[data-speed]').forEach(b=>{b.disabled=model.status==='running'||model.status==='paused';b.classList.toggle('active',b.dataset.speed===speed);b.setAttribute('aria-pressed',String(b.dataset.speed===speed));});
- $('sound').setAttribute('aria-pressed',String(sound));$('sound').setAttribute('aria-label',sound?'关闭音效':'开启音效');$('sound-label').textContent=sound?'音效开启':'音效关闭';
+ $('sound').setAttribute('aria-pressed',String(sound));$('sound').setAttribute('aria-label',sound?'关闭音乐与音效':'开启音乐与音效');$('sound-label').textContent=sound?'音乐与音效开启':'音乐与音效关闭';
  $('status-text').textContent=model.status==='running'?'慢慢转弯，下一颗苹果在等你':model.status==='paused'?'小歇一会，快乐不会溜走':model.status==='over'?'没关系，再吃一口快乐吧':'准备好和蛇蛇散个步了吗';
 }
 function overlay(mode){$('overlay').hidden=false;const paused=mode==='paused',over=mode==='over',won=mode==='won';$('overlay-icon').textContent=paused?'Ⅱ':over?'☁':won?'✿':'〰';$('overlay-eyebrow').textContent=paused?'TAKE YOUR TIME':over?'ANOTHER LITTLE TRY':won?'GARDEN COMPLETE':'A LITTLE GREEN BREAK';$('overlay-title').textContent=paused?'休息一下也很好':over?'转角再遇小快乐':won?'整个花园都是你的':'吃点小快乐';$('overlay-copy').innerHTML=paused?'你的蛇蛇正在乖乖等你<br>准备好后，我们接着出发':over||won?'这次收集了 <b>'+model.score+' 分</b><br>蛇蛇已经长到 '+model.snake.length+' 格啦':'吃掉苹果，慢慢变长<br>小心边界，也要小心自己哦';$('start').innerHTML=(paused?'继续游玩':over||won?'再来一局':'开始游玩')+' <span>→</span>';$('overlay-foot').textContent=paused?'空格键也可以继续':'方向键 / WASD / 滑动';$('start').focus({preventScroll:true});}
