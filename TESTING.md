@@ -10,6 +10,13 @@
 - 默认直行吃到首颗苹果，分数 10，长度 5；撞墙后出现 Cocos 结算。
 - 新截图：`screenshots/cocos-mobile-home.jpg`、`screenshots/cocos-mobile-play.jpg`。
 
+## 本次改版线上验收
+
+- GitHub Actions 构建和 Pages 部署成功，已确认线上为新版封面。
+- 贪吃蛇线上开局后吃到苹果，得分 10、长度 5，并出现结算。
+- 线上测试控制台无游戏 error / warn。
+- 线上截图：`screenshots/cocos-online-home.jpg`。
+
 ## 以下为改版前测试历史
 
 # 验证记录
